@@ -688,7 +688,15 @@ int main() {
     long long A, B;
     cin >> A >> B;
 
-    long long g = __gcd(A, B);
+    // Find GCD manually using the Euclidean algorithm (no library function)
+    long long a = A, b = B;
+    while (b != 0) {
+        long long temp = a % b;
+        a = b;
+        b = temp;
+    }
+    long long g = a;
+
     cout << (A / g) * B << endl;  // divide first to avoid overflow
     return 0;
 }
