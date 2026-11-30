@@ -224,7 +224,17 @@ using namespace std;
 int main() {
     string S;
     cin >> S;
-    reverse(S.begin(), S.end());
+
+    // Reverse manually using two pointers (no library function)
+    int left = 0, right = S.size() - 1;
+    while (left < right) {
+        char temp = S[left];
+        S[left] = S[right];
+        S[right] = temp;
+        left++;
+        right--;
+    }
+
     cout << S << endl;
     return 0;
 }
@@ -342,7 +352,14 @@ int main() {
     for (int i = 0; i < N; ++i)
         cin >> A[i];
 
-    cout << *max_element(A.begin(), A.end()) << endl;
+    // Find the maximum manually (no library function)
+    int maxVal = A[0];
+    for (int i = 1; i < N; ++i) {
+        if (A[i] > maxVal)
+            maxVal = A[i];
+    }
+
+    cout << maxVal << endl;
     return 0;
 }
 ```
@@ -387,10 +404,19 @@ int main() {
     string S;
     cin >> S;
 
-    string R = S;
-    reverse(R.begin(), R.end());
+    // Compare characters from both ends manually (no library function)
+    bool isPalindrome = true;
+    int left = 0, right = S.size() - 1;
+    while (left < right) {
+        if (S[left] != S[right]) {
+            isPalindrome = false;
+            break;
+        }
+        left++;
+        right--;
+    }
 
-    if (S == R) {
+    if (isPalindrome) {
         cout << "Yes" << endl;
     } else {
         cout << "No" << endl;
