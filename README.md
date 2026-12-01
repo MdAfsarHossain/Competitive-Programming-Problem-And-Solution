@@ -777,20 +777,31 @@ int main() {
     int N;
     cin >> N;
 
-    set<int> distinct;  // sorted, unique values
-    for (int i = 0; i < N; ++i) {
-        int x;
-        cin >> x;
-        distinct.insert(x);
+    vector<int> A(N);
+    for (int i = 0; i < N; ++i)
+        cin >> A[i];
+
+    // Step 1: find the largest value
+    int largest = A[0];
+    for (int i = 1; i < N; ++i) {
+        if (A[i] > largest)
+            largest = A[i];
     }
 
-    if (distinct.size() < 2) {
-        cout << -1 << endl;
-    } else {
-        auto it = distinct.rbegin();
-        ++it;
-        cout << *it << endl;
+    // Step 2: among values smaller than the largest, find the biggest one
+    bool found = false;
+    int second = 0;
+    for (int i = 0; i < N; ++i) {
+        if (A[i] < largest && (!found || A[i] > second)) {
+            second = A[i];
+            found = true;
+        }
     }
+
+    if (found)
+        cout << second << endl;
+    else
+        cout << -1 << endl;  // all elements are equal
 
     return 0;
 }
@@ -1054,7 +1065,16 @@ int main() {
     for (int i = 0; i < N; ++i)
         cin >> A[i];
 
-    if (is_sorted(A.begin(), A.end()))
+    // Check manually: every element must be >= the one before it (no library function)
+    bool sorted = true;
+    for (int i = 1; i < N; ++i) {
+        if (A[i] < A[i - 1]) {
+            sorted = false;
+            break;
+        }
+    }
+
+    if (sorted)
         cout << "Yes" << endl;
     else
         cout << "No" << endl;
@@ -1132,8 +1152,12 @@ int main() {
     string S;
     cin >> S;
 
-    for (char &c : S)
-        c = toupper(c);
+    // Convert manually (no library function):
+    // 'a' to 'z' are exactly 32 positions after 'A' to 'Z' in ASCII
+    for (char &c : S) {
+        if (c >= 'a' && c <= 'z')
+            c = c - ('a' - 'A');
+    }
 
     cout << S << endl;
     return 0;
