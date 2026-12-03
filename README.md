@@ -1578,48 +1578,64 @@ S#
 #include <bits/stdc++.h>
 using namespace std;
 
+struct Cell {
+    int row, col;
+};
+
 int main() {
     int R, C;
     cin >> R >> C;
 
     vector<string> grid(R);
-    int sr = 0, sc = 0, er = 0, ec = 0;
+    Cell start, end;
+
+    // Read the grid and remember where S and E are
     for (int i = 0; i < R; ++i) {
         cin >> grid[i];
         for (int j = 0; j < C; ++j) {
-            if (grid[i][j] == 'S') { sr = i; sc = j; }
-            if (grid[i][j] == 'E') { er = i; ec = j; }
+            if (grid[i][j] == 'S') start = {i, j};
+            if (grid[i][j] == 'E') end = {i, j};
         }
     }
 
-    // BFS: the first time we reach a cell is via a shortest path
+    // dist[i][j] = moves needed to reach (i, j) from S, -1 means not reached yet
     vector<vector<int>> dist(R, vector<int>(C, -1));
-    queue<pair<int, int>> q;
-    dist[sr][sc] = 0;
-    q.push({sr, sc});
 
-    int dr[] = {-1, 1, 0, 0};
-    int dc[] = {0, 0, -1, 1};
+    queue<Cell> q;
+    dist[start.row][start.col] = 0;
+    q.push(start);
 
+    // The 4 moves: up, down, left, right
+    int moveRow[4] = {-1, 1, 0, 0};
+    int moveCol[4] = {0, 0, -1, 1};
+
+    // BFS: cells closer to S are always processed first,
+    // so the first time we reach a cell is the shortest way to it
     while (!q.empty()) {
-        auto [r, c] = q.front();
+        Cell cur = q.front();
         q.pop();
 
-        if (r == er && c == ec)
-            break;
-
         for (int d = 0; d < 4; ++d) {
-            int nr = r + dr[d];
-            int nc = c + dc[d];
-            if (nr < 0 || nr >= R || nc < 0 || nc >= C) continue;
-            if (grid[nr][nc] == '#' || dist[nr][nc] != -1) continue;
+            int newRow = cur.row + moveRow[d];
+            int newCol = cur.col + moveCol[d];
 
-            dist[nr][nc] = dist[r][c] + 1;
-            q.push({nr, nc});
+            // Skip cells outside the grid
+            if (newRow < 0 || newRow >= R || newCol < 0 || newCol >= C)
+                continue;
+            // Skip walls
+            if (grid[newRow][newCol] == '#')
+                continue;
+            // Skip cells we have already reached
+            if (dist[newRow][newCol] != -1)
+                continue;
+
+            dist[newRow][newCol] = dist[cur.row][cur.col] + 1;
+            q.push({newRow, newCol});
         }
     }
 
-    cout << dist[er][ec] << endl;
+    // If E was never reached, dist is still -1
+    cout << dist[end.row][end.col] << endl;
     return 0;
 }
 ```
