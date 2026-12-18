@@ -38,6 +38,8 @@
 | 34 | [Count the Number of Islands (DFS)](#problem-34-count-the-number-of-islands-dfs) |
 | 35 | [Minimum Coin Change (Dynamic Programming)](#problem-35-minimum-coin-change-dynamic-programming) |
 | 36 | [Shortest Path in a Weighted Graph (Dijkstra)](#problem-36-shortest-path-in-a-weighted-graph-dijkstra) |
+| 37 | [Elements With At Least Two Greater Elements](#problem-37-elements-with-at-least-two-greater-elements) |
+| 38 | [Segregate Even and Odd Numbers](#problem-38-segregate-even-and-odd-numbers) |
 
 ---
 
@@ -1836,4 +1838,76 @@ int main() {
 }
 ```
 <!--  -->
+---
+
+## Problem: 37 (Elements With At Least Two Greater Elements)
+
+**Description:** You are given an array `arr[]` of `N` **distinct** integers (where `1 <= N <= 10^5` and `-10^9 <= arr[i] <= 10^9`). Print all elements that have at least two greater elements in the array, in ascending order. If no such element exists, print nothing.
+
+**Sample Input:**
+
+```
+5
+2 8 7 1 5
+```
+
+**Sample Output:**
+
+```
+1 2 5
+```
+
+**Explanation:** `1` has four greater elements, `2` has three, and `5` has two (`7` and `8`). `7` has only one greater element (`8`) and `8` has none, so they are not printed.
+
+**Approach:** Since all elements are distinct, an element has at least two greater elements exactly when it is **not** one of the two largest elements. Sort the array in ascending order using a hand-written merge sort (no library function). The last two elements are the two largest, so print every element before them. Time complexity is `O(N log N)`.
+
+**Solution:**
+
+```C++
+#include <bits/stdc++.h>
+using namespace std;
+
+// Merge sort: sorts arr[left..right] in ascending order
+void mergeSort(vector<int> &arr, vector<int> &temp, int left, int right) {
+    if (left >= right) return;
+
+    int mid = (left + right) / 2;
+    mergeSort(arr, temp, left, mid);       // sort the left half
+    mergeSort(arr, temp, mid + 1, right);  // sort the right half
+
+    // Merge the two sorted halves into temp
+    int i = left, j = mid + 1, k = left;
+    while (i <= mid && j <= right) {
+        if (arr[i] <= arr[j])
+            temp[k++] = arr[i++];
+        else
+            temp[k++] = arr[j++];
+    }
+    while (i <= mid)   temp[k++] = arr[i++];
+    while (j <= right) temp[k++] = arr[j++];
+
+    // Copy the merged result back
+    for (int x = left; x <= right; ++x)
+        arr[x] = temp[x];
+}
+
+int main() {
+    int N;
+    cin >> N;
+
+    vector<int> arr(N), temp(N);
+    for (int i = 0; i < N; ++i)
+        cin >> arr[i];
+
+    mergeSort(arr, temp, 0, N - 1);  // ascending order
+
+    // The last two elements are the two largest, so skip them
+    for (int i = 0; i < N - 2; ++i)
+        cout << arr[i] << " ";
+
+    cout << endl;
+    return 0;
+}
+```
+
 ---
