@@ -1911,3 +1911,68 @@ int main() {
 ```
 
 ---
+
+## Problem: 38 (Segregate Even and Odd Numbers)
+
+**Description:** You are given an array `arr[]` of `N` integers (where `1 <= N <= 1000` and `-10^9 <= arr[i] <= 10^9`). Rearrange it so that all even elements come first in ascending order, followed by all odd elements in ascending order. Print the rearranged array.
+
+**Sample Input:**
+
+```
+7
+12 34 45 9 8 90 3
+```
+
+**Sample Output:**
+
+```
+8 12 34 90 3 9 45
+```
+
+**Explanation:** The even elements are `12 34 8 90`, which sorted give `8 12 34 90`. The odd elements are `45 9 3`, which sorted give `3 9 45`. Evens come first, then odds.
+
+**Approach:** Sort the whole array in ascending order with bubble sort (no library function). Bubble sort repeatedly compares neighbouring elements and swaps them if they are in the wrong order, so the largest value "bubbles" to the end after each round. Then make one pass that prints the even elements, followed by a second pass that prints the odd elements. Because the array is already sorted, each group comes out in ascending order. An element is odd when `x % 2 != 0`, which also works for negative numbers. Time complexity is `O(N^2)`, which is fine for `N <= 1000`.
+
+**Solution:**
+
+```C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+
+    vector<int> arr(N);
+    for (int i = 0; i < N; ++i)
+        cin >> arr[i];
+
+    // Bubble sort: after each round the largest remaining value moves to the end
+    for (int i = 0; i < N - 1; ++i) {
+        for (int j = 0; j < N - 1 - i; ++j) {
+            if (arr[j] > arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    // First pass: print the even elements
+    for (int i = 0; i < N; ++i) {
+        if (arr[i] % 2 == 0)
+            cout << arr[i] << " ";
+    }
+
+    // Second pass: print the odd elements
+    for (int i = 0; i < N; ++i) {
+        if (arr[i] % 2 != 0)
+            cout << arr[i] << " ";
+    }
+
+    cout << endl;
+    return 0;
+}
+```
+
+---
