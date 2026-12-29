@@ -40,6 +40,7 @@
 | 36 | [Shortest Path in a Weighted Graph (Dijkstra)](#problem-36-shortest-path-in-a-weighted-graph-dijkstra) |
 | 37 | [Elements With At Least Two Greater Elements](#problem-37-elements-with-at-least-two-greater-elements) |
 | 38 | [Segregate Even and Odd Numbers](#problem-38-segregate-even-and-odd-numbers) |
+| 39 | [Last Remaining Coin (Greedy Game)](#problem-39-last-remaining-coin-greedy-game) |
 
 ---
 
@@ -1971,6 +1972,73 @@ int main() {
     }
 
     cout << endl;
+    return 0;
+}
+```
+
+---
+
+## Problem: 39 (Last Remaining Coin (Greedy Game))
+
+**Description:** You are given an array `arr[]` of `N` integers (where `1 <= N <= 10^5` and `1 <= arr[i] <= 10^9`), representing the values of coins arranged in a row. Two players pick coins alternately. On each turn, a player takes a coin from either the beginning or the end of the row. Both players are greedy: they always take the larger of the two end coins. The game continues until only one coin remains. Print the value of the last remaining coin.
+
+**Sample Input:**
+
+```
+5
+5 3 1 6 9
+```
+
+**Sample Output:**
+
+```
+1
+```
+
+**Explanation:** Players always pick the larger end coin. Pick `9` -> `[5, 3, 1, 6]`, pick `6` -> `[5, 3, 1]`, pick `5` -> `[3, 1]`, pick `3` -> `[1]`. The last coin is `1`.
+
+**Sample Input:**
+
+```
+4
+5 9 2 5
+```
+
+**Sample Output:**
+
+```
+2
+```
+
+**Explanation:** Pick `5` -> `[9, 2, 5]`, pick `9` -> `[2, 5]`, pick `5` -> `[2]`. The last coin is `2`.
+
+**Approach:** Since both players follow the same greedy rule, it does not matter who is playing. Simply simulate the game with two pointers, `left` and `right`. While more than one coin remains, remove the larger of `arr[left]` and `arr[right]` by moving that pointer inward. When `left == right`, that single coin is the answer. If the two end coins are equal, taking either one gives the same final coin, so the code takes the left one. Time complexity is `O(N)` and space is `O(1)` beyond the input array.
+
+**Solution:**
+
+```C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+
+    vector<int> arr(N);
+    for (int i = 0; i < N; ++i)
+        cin >> arr[i];
+
+    int left = 0, right = N - 1;
+
+    // Remove the larger end coin until only one coin is left
+    while (left < right) {
+        if (arr[left] >= arr[right])
+            left++;    // take the left coin
+        else
+            right--;   // take the right coin
+    }
+
+    cout << arr[left] << endl;
     return 0;
 }
 ```
