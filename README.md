@@ -41,6 +41,12 @@
 | 37 | [Elements With At Least Two Greater Elements](#problem-37-elements-with-at-least-two-greater-elements) |
 | 38 | [Segregate Even and Odd Numbers](#problem-38-segregate-even-and-odd-numbers) |
 | 39 | [Last Remaining Coin (Greedy Game)](#problem-39-last-remaining-coin-greedy-game) |
+| 40 | [Maximum Product of Two Elements](#problem-40-maximum-product-of-two-elements) |
+| 41 | [Good or Bad String (Wildcard '?')](#problem-41-good-or-bad-string-wildcard-) |
+| 42 | [Sharing Funny Stories (Minimum Messages)](#problem-42-sharing-funny-stories-minimum-messages) |
+| 43 | [Spider Climbing a Well](#problem-43-spider-climbing-a-well) |
+| 44 | [Smallest Subarray With Sum Greater Than X](#problem-44-smallest-subarray-with-sum-greater-than-x) |
+| 45 | [Smallest Substring Containing 0, 1 and 2](#problem-45-smallest-substring-containing-0-1-and-2) |
 
 ---
 
@@ -2042,5 +2048,74 @@ int main() {
     return 0;
 }
 ```
+
+---
+
+## Problem: 40 (Maximum Product of Two Elements)
+
+**Description:** You are given an array `arr[]` of `N` non-negative integers (where `2 <= N <= 10^7` and `0 <= arr[i] <= 10^9`). Find and print the maximum product of any two elements of the array.
+
+**Sample Input:**
+
+```
+6
+1 4 3 6 7 0
+```
+
+**Sample Output:**
+
+```
+42
+```
+
+**Explanation:** `6` and `7` give the maximum product, `6 * 7 = 42`.
+
+**Sample Input:**
+
+```
+5
+1 100 42 4 23
+```
+
+**Sample Output:**
+
+```
+4200
+```
+
+**Explanation:** `42` and `100` give the maximum product, `42 * 100 = 4200`.
+
+**Approach:** All numbers are non-negative, so the product of two numbers is largest when both numbers are as large as possible. That means the answer is `largest * second largest`. Find the two largest values in a single pass, without sorting and without storing the array. For each number `x`: if `x` is bigger than `first`, then `first` becomes the new `second` and `x` becomes the new `first`; otherwise, if `x` is bigger than `second`, `x` becomes the new `second`. Two equal values count as two different elements, so `[5, 5]` gives `25`. The product can reach `10^9 * 10^9 = 10^18`, which fits in `long long`. Time complexity is `O(N)` and space is `O(1)`.
+
+**Solution:**
+
+```C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int N;
+    scanf("%d", &N);  // scanf is fast, which matters because N can be 10^7
+
+    long long first = 0, second = 0;  // the two largest values so far
+
+    for (int i = 0; i < N; ++i) {
+        long long x;
+        scanf("%lld", &x);
+
+        if (x > first) {
+            second = first;  // old largest becomes second largest
+            first = x;
+        } else if (x > second) {
+            second = x;
+        }
+    }
+
+    printf("%lld\n", first * second);
+    return 0;
+}
+```
+
+---
 
 ---
