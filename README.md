@@ -2118,4 +2118,94 @@ int main() {
 
 ---
 
+## Problem: 41 (Good or Bad String (Wildcard '?'))
+
+**Description:** You are given a string `s` of length `N` (where `1 <= N <= 100000`) made of lowercase English letters and the wildcard character `?`. A `?` can be replaced by any lowercase letter. The vowels are `a, e, i, o, u`; every other lowercase letter is a consonant.
+
+The string is **BAD** if it is possible to replace every `?` so that the resulting string contains **more than 3 consonants together** (4 or more consonants in a row) or **more than 5 vowels together** (6 or more vowels in a row). Otherwise the string is **GOOD**.
+
+Print `true` if the string is GOOD, and `false` if it is BAD.
+
+**Sample Input:**
+
+```
+aeioup??
+```
+
+**Sample Output:**
+
+```
+true
+```
+
+**Explanation:** The vowels `aeiou` are exactly 5 in a row, and `p` is a consonant, so they can never reach 6. After `p` there are only 2 more characters, so at most `p??` = 3 consonants in a row, which never exceeds the limit. No replacement makes the string BAD, so it is GOOD.
+
+**Sample Input:**
+
+```
+bcd?
+```
+
+**Sample Output:**
+
+```
+false
+```
+
+**Explanation:** Replacing `?` with a consonant, for example `bcdb`, gives 4 consonants in a row, which exceeds 3. Such a replacement exists, so the string is BAD.
+
+**Approach:** Every `?` can be chosen independently, so a `?` can act as a consonant **or** as a vowel, whichever helps make the string bad. Walk through the string once and keep two counters:
+
+- `consRun`: the length of the current run of characters that **can be** consonants (a consonant or `?`).
+- `vowelRun`: the length of the current run of characters that **can be** vowels (a vowel or `?`).
+
+For each character, a consonant increases `consRun` and resets `vowelRun` to `0`; a vowel does the opposite; a `?` increases both. If `consRun` reaches `4` or `vowelRun` reaches `6` at any point, we can choose the `?` characters in that run to create the bad pattern, so the answer is `false`. If the whole string is scanned without that happening, the answer is `true`. Time complexity is `O(N)` and space is `O(1)`.
+
+**Solution:**
+
+```C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+
+    int consRun = 0;   // current run of characters that can be consonants
+    int vowelRun = 0;  // current run of characters that can be vowels
+    bool good = true;
+
+    for (int i = 0; i < (int)s.size(); ++i) {
+        char c = s[i];
+
+        if (c == '?') {
+            // '?' can be either, so it extends both runs
+            consRun++;
+            vowelRun++;
+        } else if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {
+            vowelRun++;
+            consRun = 0;   // a vowel breaks the consonant run
+        } else {
+            consRun++;
+            vowelRun = 0;  // a consonant breaks the vowel run
+        }
+
+        // More than 3 consonants or more than 5 vowels together is possible
+        if (consRun > 3 || vowelRun > 5) {
+            good = false;
+            break;
+        }
+    }
+
+    if (good)
+        cout << "true" << endl;
+    else
+        cout << "false" << endl;
+
+    return 0;
+}
+```
+
+---
+
 ---
