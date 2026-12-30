@@ -2208,4 +2208,62 @@ int main() {
 
 ---
 
+## Problem: 42 (Sharing Funny Stories (Minimum Messages))
+
+**Description:** There are `n` students in a class (where `1 <= n <= 10^5`). Each student starts with a different funny story. They share stories by sending electronic messages. A sender includes **all** the stories he or she knows at the time the message is sent, and each message has exactly one receiver. Print the minimum number of messages needed so that every student knows all the stories.
+
+**Sample Input:**
+
+```
+2
+```
+
+**Sample Output:**
+
+```
+2
+```
+
+**Explanation:** Student 1 sends a message to Student 2, then Student 2 sends a message to Student 1. A total of 2 messages are sent.
+
+**Sample Input:**
+
+```
+1
+```
+
+**Sample Output:**
+
+```
+0
+```
+
+**Explanation:** There is only one student and he or she already knows the only story, so no message is needed.
+
+**Approach:** The answer is `2 * n - 2`. This also gives `0` for `n = 1`.
+
+- **Upper bound (it can be done with `2n - 2` messages):** Pick student 1 as the collector. Students `2, 3, ..., n` each send one message to student 1. Now student 1 knows every story (`n - 1` messages). Then student 1 sends one message to each of the other `n - 1` students, who now receive every story (`n - 1` messages). Total `2n - 2`.
+- **Lower bound (it cannot be done with fewer):** Look at the first moment when some student knows all `n` stories. Every other student's story had to leave that student, so at least `n - 1` different students have sent a message by then. At that moment nobody else knows everything yet, so each of the other `n - 1` students must still receive at least one more message. That is at least `(n - 1) + (n - 1) = 2n - 2` messages.
+
+Time complexity is `O(1)`.
+
+**Solution:**
+
+```C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    long long n;
+    cin >> n;
+
+    // n - 1 messages to collect all stories at one student,
+    // then n - 1 messages to send everything back out
+    cout << 2 * n - 2 << endl;
+    return 0;
+}
+```
+
+---
+
 ---
