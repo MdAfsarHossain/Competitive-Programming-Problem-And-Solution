@@ -47,6 +47,10 @@
 | 43 | [Spider Climbing a Well](#problem-43-spider-climbing-a-well) |
 | 44 | [Smallest Subarray With Sum Greater Than X](#problem-44-smallest-subarray-with-sum-greater-than-x) |
 | 45 | [Smallest Substring Containing 0, 1 and 2](#problem-45-smallest-substring-containing-0-1-and-2) |
+| 46 | [Inorder Traversal of a Binary Tree](#problem-46-inorder-traversal-of-a-binary-tree) |
+| 47 | [Count Digits That Divide the Number](#problem-47-count-digits-that-divide-the-number) |
+| 48 | [Subarray With Given Sum](#problem-48-subarray-with-given-sum) |
+| 49 | [Subarray With Zero Sum](#problem-49-subarray-with-zero-sum) |
 
 ---
 
@@ -2260,6 +2264,84 @@ int main() {
     // n - 1 messages to collect all stories at one student,
     // then n - 1 messages to send everything back out
     cout << 2 * n - 2 << endl;
+    return 0;
+}
+```
+
+---
+
+## Problem: 43 (Spider Climbing a Well)
+
+**Description:** You are given three integers `h`, `u` and `d`: the height of a well, the distance a spider climbs in each step, and the distance it slips back after each step (where `50 <= h <= 1000`, `1 <= u <= 100` and `0 <= d < u`). In every step the spider first climbs `u` units. If it reaches or goes past the top of the well after climbing, it escapes immediately and does **not** slip back. Otherwise it slips down `d` units. Print the minimum number of steps the spider needs to escape. If it can never escape, print `-1`.
+
+**Sample Input:**
+
+```
+200 50 1
+```
+
+**Sample Output:**
+
+```
+5
+```
+
+**Explanation:**
+
+```
+Step 1: 0   -> 50  -> 49
+Step 2: 49  -> 99  -> 98
+Step 3: 98  -> 148 -> 147
+Step 4: 147 -> 197 -> 196
+Step 5: 196 -> 246 (escapes)
+```
+
+**Sample Input:**
+
+```
+100 5 3
+```
+
+**Sample Output:**
+
+```
+49
+```
+
+**Explanation:** After each completed step the spider gains `u - d = 2` units. After 48 steps it is at height `96`. On the 49th step it climbs from `96` to `101`, reaches the top and escapes without slipping back.
+
+**Approach:** Simulate the spider step by step. Keep its current height `pos` and a step counter. In each step, add `u` to `pos` and count the step. If `pos >= h`, the spider has escaped, so stop and print the number of steps. Otherwise subtract `d` and continue. Since `d < u`, the spider gains at least 1 unit each step, so it always escapes within `h` steps. The check `u <= d` is kept only for safety: if the spider cannot climb past what it slips and cannot escape in the very first step, print `-1`. Time complexity is `O(h)`.
+
+**Solution:**
+
+```C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int h, u, d;
+    cin >> h >> u >> d;
+
+    // The spider never makes progress if it slips back as much as it climbs
+    if (u <= d && u < h) {
+        cout << -1 << endl;
+        return 0;
+    }
+
+    int pos = 0;    // current height of the spider
+    int steps = 0;  // number of steps taken
+
+    while (true) {
+        steps++;
+        pos += u;      // climb
+
+        if (pos >= h)  // reached the top, escapes without slipping
+            break;
+
+        pos -= d;      // slips back
+    }
+
+    cout << steps << endl;
     return 0;
 }
 ```
