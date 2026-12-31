@@ -2434,4 +2434,83 @@ int main() {
 
 ---
 
+## Problem: 45 (Smallest Substring Containing 0, 1 and 2)
+
+**Description:** You are given a string `s` of length `N` (where `1 <= N <= 10^5`) that consists only of the characters `'0'`, `'1'` and `'2'`. Find the length of the smallest **substring** (a block of consecutive characters) that contains all three characters at least once. If no such substring exists, print `-1`.
+
+**Sample Input:**
+
+```
+10212
+```
+
+**Sample Output:**
+
+```
+3
+```
+
+**Explanation:** The substring `102` is the shortest one that contains `0`, `1` and `2`, so the answer is `3`.
+
+**Sample Input:**
+
+```
+12121
+```
+
+**Sample Output:**
+
+```
+-1
+```
+
+**Explanation:** The character `0` does not appear in the string, so no substring can contain all three characters. The answer is `-1`.
+
+**Approach:** Walk through the string once and remember the **last position** where each of the characters `0`, `1` and `2` was seen. Store them in `last[0]`, `last[1]` and `last[2]`, all starting at `-1` (meaning "not seen yet").
+
+At each position `i`, first update `last[s[i] - '0'] = i`. Then, if all three characters have been seen (none of them is `-1`), the shortest substring that **ends at `i`** and contains all three starts at the smallest of the three last positions. Its length is `i - min(last[0], last[1], last[2]) + 1`. Keep the smallest such length over the whole string. If no length was ever found, print `-1`.
+
+For example, with `10212` at `i = 2` (character `2`): `last = {1, 0, 2}`, the smallest is `0`, so the length is `2 - 0 + 1 = 3`. Time complexity is `O(N)` and space is `O(1)`.
+
+**Solution:**
+
+```C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    int N = s.size();
+
+    int last[3] = {-1, -1, -1};  // last position of '0', '1' and '2' (-1 = not seen)
+    int best = N + 1;            // smallest length found so far (N + 1 = none yet)
+
+    for (int i = 0; i < N; ++i) {
+        last[s[i] - '0'] = i;  // update the last position of this character
+
+        // Check that all three characters have appeared
+        if (last[0] != -1 && last[1] != -1 && last[2] != -1) {
+            // The substring must start at the earliest of the three last positions
+            int start = last[0];
+            if (last[1] < start) start = last[1];
+            if (last[2] < start) start = last[2];
+
+            int length = i - start + 1;
+            if (length < best)
+                best = length;
+        }
+    }
+
+    if (best == N + 1)
+        cout << -1 << endl;
+    else
+        cout << best << endl;
+
+    return 0;
+}
+```
+
+---
+
 ---
