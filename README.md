@@ -2348,4 +2348,90 @@ int main() {
 
 ---
 
+## Problem: 44 (Smallest Subarray With Sum Greater Than X)
+
+**Description:** You are given an integer `x` and an array `arr[]` of `N` integers (where `1 <= x, N <= 10^5` and `0 <= arr[i] <= 10^4`). Find the length of the smallest **subarray** (a block of consecutive elements) whose sum is **strictly greater** than `x`. If no such subarray exists, print `0`.
+
+**Sample Input:**
+
+```
+51 6
+1 4 45 6 0 19
+```
+
+**Sample Output:**
+
+```
+3
+```
+
+**Explanation:** The smallest subarray with a sum greater than `51` is `[4, 45, 6]`, whose sum is `55` and whose length is `3`.
+
+**Sample Input:**
+
+```
+100 5
+1 10 5 2 7
+```
+
+**Sample Output:**
+
+```
+0
+```
+
+**Explanation:** The sum of the whole array is only `25`, so no subarray has a sum greater than `100`. The answer is `0`.
+
+**Approach:** Use a **sliding window** with two pointers, `left` and `right`, and the sum of the elements inside the window. Because every number is non-negative, adding an element never decreases the sum and removing one never increases it.
+
+1. Move `right` forward one element at a time, adding `arr[right]` to the window sum.
+2. While the window sum is greater than `x`, the window is a valid answer, so save its length if it is the smallest so far. Then try to make it shorter by removing `arr[left]` from the sum and moving `left` forward.
+3. When `right` reaches the end, the saved smallest length is the answer. If no window was ever valid, print `0`.
+
+Each pointer only moves forward, so every element is added once and removed at most once. Time complexity is `O(N)` and space is `O(1)` beyond the array. The sum can reach `10^5 * 10^4 = 10^9`, so it is stored in `long long`.
+
+**Solution:**
+
+```C++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    long long x;
+    int N;
+    cin >> x >> N;
+
+    vector<int> arr(N);
+    for (int i = 0; i < N; ++i)
+        cin >> arr[i];
+
+    int best = N + 1;      // smallest valid length found so far (N + 1 = none yet)
+    long long sum = 0;     // sum of the current window
+    int left = 0;
+
+    for (int right = 0; right < N; ++right) {
+        sum += arr[right];  // extend the window to the right
+
+        // While the window is valid, record it and try to shrink it from the left
+        while (sum > x) {
+            int length = right - left + 1;
+            if (length < best)
+                best = length;
+
+            sum -= arr[left];
+            left++;
+        }
+    }
+
+    if (best == N + 1)
+        cout << 0 << endl;   // no subarray has a sum greater than x
+    else
+        cout << best << endl;
+
+    return 0;
+}
+```
+
+---
+
 ---
