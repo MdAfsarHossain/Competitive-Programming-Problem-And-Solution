@@ -2513,4 +2513,139 @@ int main() {
 
 ---
 
+## Problem: 46 (Inorder Traversal of a Binary Tree)
+
+**Description:** You are given a binary tree in **level-order** form (level by level, left to right), where the letter `N` means "no node here". The tree has between `1` and `30000` nodes and each node value satisfies `0 <= data <= 100000`. Print the **inorder traversal** of the tree.
+
+An inorder traversal first visits the left child (including its entire subtree), then the node itself, and finally the right child (including its entire subtree).
+
+**Input format:** The first line contains `M`, the number of entries in the level-order list (nodes and `N`s). The second line contains the `M` entries.
+
+**Sample Input:**
+
+```
+5
+1 2 3 4 5
+```
+
+**Sample Output:**
+
+```
+4 2 5 1 3
+```
+
+**Explanation:** The tree looks like this:
+
+```
+      1
+     / \
+    2   3
+   / \
+  4   5
+```
+
+For node `1`, first visit the left subtree (`4 2 5`), then `1`, then the right subtree (`3`). The result is `4 2 5 1 3`.
+
+**Sample Input:**
+
+```
+10
+8 1 5 N 7 10 6 N 10 6
+```
+
+**Sample Output:**
+
+```
+1 7 10 8 6 10 5 6
+```
+
+**Explanation:** The tree looks like this:
+
+```
+        8
+       / \
+      1   5
+       \ / \
+       7 10  6
+        \ /
+        10 6
+```
+
+Here node `1` has no left child, and its right child is `7`, whose right child is `10`. Node `5` has left child `10` (whose left child is `6`) and right child `6`. The inorder traversal is `1 7 10 8 6 10 5 6`.
+
+**Approach:** There are two parts.
+
+1. **Build the tree from the level-order list.** Number the entries `0, 1, 2, ...` and use the entry's index as the node's id. Keep arrays `leftChild[]` and `rightChild[]` (`-1` means no child). Use a queue: start with the root (entry `0`). For each node taken from the queue, the next entry is its left child and the entry after that is its right child. If an entry is a number, create the child and push it into the queue; if it is `N`, there is no child.
+2. **Run the inorder traversal** with a recursive function: visit the left child, print the node, then visit the right child. Each node is visited exactly once.
+
+Time complexity is `O(M)` and space is `O(M)`. The recursion depth is at most the height of the tree, which is at most `30000` for a tree that is a single long chain. That is safe for normal stack limits.
+
+**Solution:**
+
+```C++
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<int> value;       // value[i] = data of node i
+vector<int> leftChild;   // leftChild[i] = index of the left child, -1 if none
+vector<int> rightChild;  // rightChild[i] = index of the right child, -1 if none
+
+// Inorder: left subtree, then the node, then the right subtree
+void inorder(int node) {
+    if (node == -1) return;
+
+    inorder(leftChild[node]);
+    cout << value[node] << " ";
+    inorder(rightChild[node]);
+}
+
+int main() {
+    int M;
+    cin >> M;
+
+    vector<string> token(M);
+    for (int i = 0; i < M; ++i)
+        cin >> token[i];
+
+    value.assign(M, 0);
+    leftChild.assign(M, -1);
+    rightChild.assign(M, -1);
+
+    // Build the tree level by level using a queue
+    value[0] = stoi(token[0]);
+    queue<int> q;
+    q.push(0);
+
+    int pos = 1;  // next entry in the list to use
+    while (!q.empty() && pos < M) {
+        int cur = q.front();
+        q.pop();
+
+        // Left child
+        if (token[pos] != "N") {
+            value[pos] = stoi(token[pos]);
+            leftChild[cur] = pos;
+            q.push(pos);
+        }
+        pos++;
+
+        // Right child
+        if (pos < M) {
+            if (token[pos] != "N") {
+                value[pos] = stoi(token[pos]);
+                rightChild[cur] = pos;
+                q.push(pos);
+            }
+            pos++;
+        }
+    }
+
+    inorder(0);
+    cout << endl;
+    return 0;
+}
+```
+
+---
+
 ---
